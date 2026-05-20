@@ -26,7 +26,7 @@ public class SessionService {
 			String EncodedPasword = passwordEncoder.encode(user.getPassword());
 			user.setPassword(EncodedPasword);
 			
-			user.setCreatedAt(LocalDate.now());
+			user.setCreatedAt(LocalDate.now().toString());
 			userRepository.save(user);
 			return user;
 

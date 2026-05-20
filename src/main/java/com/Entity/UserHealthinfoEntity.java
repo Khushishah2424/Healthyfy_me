@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "userHealth")
@@ -15,7 +16,9 @@ public class UserHealthinfoEntity {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	UUID UserHealthinfo;
 //	fk -> useriD
+	@NotNull
 	int height;
+	@NotNull
 	int weight;
 	String profilePicURL;
 	public UUID getUserHealthinfo() {
@@ -29,7 +32,7 @@ public class UserHealthinfoEntity {
 	}
 	public void setHeight(int height) {
 		this.height = height;
-	}
+	}                                                                                                 
 	public int getWeight() {
 		return weight;
 	}

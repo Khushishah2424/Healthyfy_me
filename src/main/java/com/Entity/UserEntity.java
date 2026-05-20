@@ -35,7 +35,7 @@ public class UserEntity {
 	String password;
 
 	String role;
-	LocalDate createdAt;
+	String createdAt;
 	Boolean lockAcc;
 	int invalidAttemptCount;
 	public UUID getUserID() {
@@ -86,13 +86,14 @@ public class UserEntity {
 	public void setRole(String role) {
 		this.role = role;
 	}
-	public LocalDate getCreatedAt() {
+	
+	
+	public String getCreatedAt() {
 		return createdAt;
 	}
-	public void setCreatedAt(LocalDate createdAt) {
+	public void setCreatedAt(String createdAt) {
 		this.createdAt = createdAt;
 	}
-	
 	public Boolean getLockAcc() {
 		return lockAcc;
 	}
