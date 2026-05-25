@@ -10,11 +10,16 @@ import org.springframework.stereotype.Service;
 import com.DTO.LoginDTO;
 import com.Entity.UserEntity;
 import com.Repository.UserRepository;
+import com.util.JwtUtil;
 
 @Service
 public class SessionService {
 	@Autowired
 	UserRepository userRepository;
+	
+	@Autowired
+	JwtUtil jwtUtil;
+	
 	BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 	public UserEntity  signup(  UserEntity user){
 		
@@ -31,13 +36,14 @@ public class SessionService {
 			return user;
 
 	}
-	public UserEntity login(LoginDTO user) {
+	public String login(LoginDTO user) {
 		Optional<UserEntity> op = userRepository.findByEmail(user.getEmail());
 		if(op.isPresent()) {
 			UserEntity Dbuser = op.get();
 			if(passwordEncoder.matches(user.getPassword(), Dbuser.getPassword())) {
-				return Dbuser;
+				return jwtUtil.generateToken(Dbuser.getEmail());
 			}
+			
 		}
 		throw new RuntimeException("wrong");
 		
